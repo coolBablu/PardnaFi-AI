@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { Link } from "react-router";
-import { Search, Mail, MessageCircle, PhoneCall, ChevronDown, ChevronUp, HelpCircle, User, Shield, CreditCard } from "lucide-react";
+import { Search, Mail, MessageCircle, PhoneCall, ChevronDown, ChevronUp, HelpCircle, User, Shield, CreditCard, Twitter, Send } from "lucide-react";
 import { Header } from "../components/Header";
 import { FooterSection } from "../components/FooterSection";
+import { InnerHeroSection } from "../components/InnerHeroSection";
 
 const FAQs = [
   {
@@ -65,32 +66,25 @@ export function HelpSupport() {
     <div className="min-h-screen w-full bg-[#f8fafc] flex flex-col" style={{ fontFamily: "'Poppins', sans-serif" }}>
       <Header />
 
-      <main className="flex-1 w-full mt-[80px]">
-        {/* Hero Section */}
-        <section className="bg-[#0d1112] py-20 px-6">
-          <div className="max-w-[800px] mx-auto text-center">
-            <h1 className="text-[40px] md:text-[56px] font-bold text-white mb-6 leading-tight">
-              How can we help you?
-            </h1>
-            <p className="text-[18px] text-white/80 mb-10 max-w-[600px] mx-auto">
-              Search our knowledge base or browse categories below to find the answers you need.
-            </p>
-            
-            {/* Search Bar */}
-            <div className="relative max-w-[600px] mx-auto">
-              <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
-                <Search className="h-5 w-5 text-gray-400" />
-              </div>
-              <input
-                type="text"
-                className="block w-full pl-12 pr-4 py-4 rounded-full bg-white border-0 text-[16px] text-[#011821] placeholder-gray-400 focus:ring-2 focus:ring-[#119c8f] outline-none shadow-lg"
-                placeholder="Search for articles, questions, or topics..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
+      <main className="flex-1 w-full">
+        <InnerHeroSection
+          title="How can we help you?"
+          description="Search our knowledge base or browse categories below to find the answers you need."
+          containerClassName="max-w-[800px]"
+        >
+          <div className="relative max-w-[600px] mx-auto mt-10">
+            <div className="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+              <Search className="h-5 w-5 text-gray-400" />
             </div>
+            <input
+              type="text"
+              className="block w-full pl-12 pr-4 py-4 rounded-full bg-white border-0 text-[16px] text-[#011821] placeholder-gray-400 focus:ring-2 focus:ring-[#119c8f] outline-none shadow-lg"
+              placeholder="Search for articles, questions, or topics..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
           </div>
-        </section>
+        </InnerHeroSection>
 
         {/* Main Content */}
         <div className="max-w-[1140px] mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-3 gap-12">
@@ -118,7 +112,7 @@ export function HelpSupport() {
                       className={`border rounded-2xl overflow-hidden transition-all duration-300 ${openFaq === item.q ? 'border-[#119c8f] bg-white shadow-md' : 'border-gray-200 bg-white hover:border-gray-300'}`}
                     >
                       <button
-                        className="w-full flex items-center justify-between p-5 text-left bg-transparent"
+                        className="w-full flex items-center justify-between p-5 text-left bg-transparent cursor-pointer"
                         onClick={() => toggleFaq(item.q)}
                       >
                         <span className="text-[16px] font-semibold text-[#011821] pr-8">{item.q}</span>
@@ -194,13 +188,18 @@ export function HelpSupport() {
               <div className="mt-10 pt-8 border-t border-gray-100">
                 <h4 className="text-[14px] font-semibold text-[#011821] uppercase tracking-wider mb-4">Follow Us</h4>
                 <div className="flex items-center gap-3">
-                  {["Twitter", "Discord", "Telegram"].map((social) => (
+                  {[
+                    { label: "Twitter", icon: <Twitter className="w-4 h-4" /> },
+                    { label: "Discord", icon: <MessageCircle className="w-4 h-4" /> },
+                    { label: "Telegram", icon: <Send className="w-4 h-4" /> },
+                  ].map((social) => (
                     <a 
-                      key={social}
-                      href={`#${social.toLowerCase()}`}
-                      className="px-4 py-2 rounded-full bg-[#f8fafc] border border-gray-100 text-[14px] font-medium text-[#545454] hover:bg-[#119c8f] hover:text-white hover:border-[#119c8f] transition-all"
+                      key={social.label}
+                      href={`#${social.label.toLowerCase()}`}
+                      aria-label={social.label}
+                      className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#f8fafc] border border-gray-100 text-[#545454] hover:bg-[#119c8f] hover:text-white hover:border-[#119c8f] transition-all"
                     >
-                      {social}
+                      {social.icon}
                     </a>
                   ))}
                 </div>

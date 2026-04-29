@@ -36,8 +36,16 @@ const sideLinks = [
     path: "/dashboard/governance",
     icon: <Landmark className="w-4 h-4" />,
   },
-  { label: "Reports", path: "/dashboard/reports", icon: <LineChart className="w-4 h-4" /> },
-  { label: "Settings", path: "/dashboard/settings", icon: <Settings className="w-4 h-4" /> },
+  {
+    label: "Reports",
+    path: "/dashboard/reports",
+    icon: <LineChart className="w-4 h-4" />,
+  },
+  {
+    label: "Settings",
+    path: "/dashboard/settings",
+    icon: <Settings className="w-4 h-4" />,
+  },
 ];
 
 const notifications = [
@@ -97,14 +105,14 @@ export function DashboardShell({ title, subtitle, children }: DashboardShellProp
     <div className="h-screen w-full bg-[#f8fafc] overflow-hidden" style={{ fontFamily: "'Poppins', sans-serif" }}>
       <div className="w-full h-full">
         <aside
-          className={`hidden lg:flex lg:fixed lg:inset-y-0 lg:left-0 lg:flex-col relative bg-[#011821] text-white py-6 border-r border-white/5 overflow-y-hidden overflow-x-visible hide-scrollbar transition-all duration-300 ${
+          className={`hidden lg:flex lg:fixed lg:inset-y-0 lg:left-0 lg:flex-col relative z-40 bg-[#011821] text-white py-6 border-r border-white/5 overflow-y-hidden overflow-x-visible hide-scrollbar transition-all duration-300 ${
             isSidebarCollapsed ? "lg:w-[88px] px-3" : "lg:w-[18%] px-5"
           }`}
         >
           <button
             type="button"
             onClick={() => setIsSidebarCollapsed((prev) => !prev)}
-            className="absolute right-[-18px] top-6 z-30 w-9 h-9 rounded-full border border-[#e2e8f0] bg-white text-[#475569] shadow-md hover:bg-[#eef3f8] flex items-center justify-center cursor-pointer"
+            className="absolute right-[-18px] top-6 z-30 w-9 h-9 rounded-full border border-[#d8e2ee] bg-white text-[#475569] shadow-md flex items-center justify-center cursor-pointer transition-all duration-250 ease-out hover:scale-110 hover:bg-gradient-to-br hover:from-[#119c8f] hover:to-[#0e857a] hover:text-white hover:border-[#0e857a] hover:shadow-[0_10px_24px_rgba(17,156,143,0.35)] active:scale-95"
             aria-label="Toggle sidebar"
           >
             {isSidebarCollapsed ? (
@@ -149,7 +157,10 @@ export function DashboardShell({ title, subtitle, children }: DashboardShellProp
                   {item.icon}
                   {!isSidebarCollapsed ? item.label : null}
                   {isSidebarCollapsed ? (
-                    <span className="pointer-events-none absolute left-[calc(100%+10px)] top-1/2 -translate-y-1/2 -translate-x-1 whitespace-nowrap rounded-md bg-[#0d1112] border border-white/10 px-2.5 py-1.5 text-[12px] font-medium text-white opacity-0 invisible shadow-lg z-50 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:visible group-hover:translate-x-0">
+                    <span
+                      className="pointer-events-none absolute left-[calc(100%+12px)] top-1/2 -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-lg border border-white/15 bg-[#0d1112] px-3 py-1.5 text-[13px] font-medium text-white opacity-0 invisible shadow-[0_12px_26px_rgba(1,24,33,0.35)] z-[60] transition-all duration-200 ease-out group-hover:opacity-100 group-hover:visible group-hover:translate-x-0"
+                      role="tooltip"
+                    >
                       {item.label}
                     </span>
                   ) : null}

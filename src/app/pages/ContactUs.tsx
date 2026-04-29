@@ -1,12 +1,12 @@
 import React, { useState } from "react";
-import { Link } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { toast } from "sonner";
 import { Header } from "../components/Header";
 import { FooterSection } from "../components/FooterSection";
-import { Mail, MessageCircle, PhoneCall, MapPin, Send } from "lucide-react";
+import { InnerHeroSection } from "../components/InnerHeroSection";
+import { Mail, PhoneCall, MapPin, Send, Twitter, Linkedin, Instagram, MessageCircle } from "lucide-react";
 
 const contactSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters"),
@@ -43,25 +43,18 @@ export function ContactUs() {
     <div className="min-h-screen w-full bg-[#f8fafc] flex flex-col" style={{ fontFamily: "'Poppins', sans-serif" }}>
       <Header />
 
-      <main className="flex-1 w-full mt-[80px]">
-        {/* Hero Section */}
-        <section className="bg-[#0d1112] py-20 px-6 relative overflow-hidden">
-          <div className="absolute top-[-50%] left-[-10%] w-[50%] h-[200%] bg-[#119c8f]/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="max-w-[1140px] mx-auto text-center relative z-10">
-            <h1 className="text-[40px] md:text-[56px] font-bold text-white mb-6 leading-tight">
-              Get in Touch
-            </h1>
-            <p className="text-[18px] text-white/80 max-w-[600px] mx-auto">
-              Have questions, feedback, or need support? Our team is here to help you navigate your financial journey.
-            </p>
-          </div>
-        </section>
+      <main className="flex-1 w-full">
+        <InnerHeroSection
+          title="Get in Touch"
+          description="Have questions, feedback, or need support? Our team is here to help you navigate your financial journey."
+          containerClassName="max-w-[1140px]"
+        />
 
         {/* Main Content */}
-        <div className="max-w-[1140px] mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-20">
+        <div className="max-w-[1140px] mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           
           {/* Contact Info Column */}
-          <div className="lg:col-span-1 space-y-10">
+          <div className="lg:col-span-4 space-y-10">
             <div>
               <h2 className="text-[32px] font-bold text-[#011821] mb-2">Contact Info</h2>
               <p className="text-[#545454] mb-8">Reach out to us directly through any of these channels.</p>
@@ -73,7 +66,7 @@ export function ContactUs() {
                 <div className="w-12 h-12 rounded-full bg-[#f0fdfa] flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5 text-[#119c8f]" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-[18px] font-bold text-[#011821] mb-1">Our Office</h4>
                   <p className="text-[15px] text-[#545454] leading-relaxed">
                     123 Innovation Drive<br />
@@ -88,7 +81,7 @@ export function ContactUs() {
                 <div className="w-12 h-12 rounded-full bg-[#f0fdfa] flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5 text-[#119c8f]" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-[18px] font-bold text-[#011821] mb-1">Email Us</h4>
                   <p className="text-[15px] text-[#545454] mb-2">For general inquiries and support.</p>
                   <a href="mailto:hello@pardnafi.com" className="text-[#119c8f] font-medium text-[15px] hover:underline">
@@ -102,7 +95,7 @@ export function ContactUs() {
                 <div className="w-12 h-12 rounded-full bg-[#f0fdfa] flex items-center justify-center shrink-0">
                   <PhoneCall className="w-5 h-5 text-[#119c8f]" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-[18px] font-bold text-[#011821] mb-1">Call Us</h4>
                   <p className="text-[15px] text-[#545454] mb-2">Mon-Fri from 9am to 6pm GMT.</p>
                   <a href="tel:+442012345678" className="text-[#119c8f] font-medium text-[15px] hover:underline">
@@ -114,14 +107,20 @@ export function ContactUs() {
 
             <div className="pt-8 border-t border-gray-200">
               <h4 className="text-[16px] font-bold text-[#011821] mb-4">Connect with us</h4>
-              <div className="flex items-center gap-3">
-                {["Twitter", "LinkedIn", "Instagram", "Discord"].map((social) => (
+              <div className="flex flex-wrap items-center gap-2.5">
+                {[
+                  { label: "Twitter", icon: <Twitter className="w-4 h-4" /> },
+                  { label: "LinkedIn", icon: <Linkedin className="w-4 h-4" /> },
+                  { label: "Instagram", icon: <Instagram className="w-4 h-4" /> },
+                  { label: "Discord", icon: <MessageCircle className="w-4 h-4" /> },
+                ].map((social) => (
                   <a 
-                    key={social}
-                    href={`#${social.toLowerCase()}`}
-                    className="px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm text-[14px] font-medium text-[#545454] hover:border-[#119c8f] hover:text-[#119c8f] transition-all"
+                    key={social.label}
+                    href={`#${social.label.toLowerCase()}`}
+                    aria-label={social.label}
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white border border-gray-200 shadow-sm text-[#545454] hover:border-[#119c8f] hover:text-[#119c8f] transition-all"
                   >
-                    {social}
+                    {social.icon}
                   </a>
                 ))}
               </div>
@@ -129,7 +128,7 @@ export function ContactUs() {
           </div>
 
           {/* Form Column */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-8">
             <div className="bg-white rounded-3xl p-8 md:p-10 border border-gray-100 shadow-xl shadow-gray-200/50">
               <h3 className="text-[28px] font-bold text-[#011821] mb-2">Send us a message</h3>
               <p className="text-[#545454] mb-8">Fill out the form below and our team will get back to you within 24 hours.</p>

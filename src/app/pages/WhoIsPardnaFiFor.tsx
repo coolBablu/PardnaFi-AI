@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router";
 import { Header } from "../components/Header";
 import { FooterSection } from "../components/FooterSection";
+import { InnerHeroSection } from "../components/InnerHeroSection";
 import { ArrowRight, Building2, Handshake, Users, Wallet } from "lucide-react";
 
 const audiences = [
@@ -36,21 +37,12 @@ export function WhoIsPardnaFiFor() {
     <div className="min-h-screen w-full bg-[#f8fafc] flex flex-col" style={{ fontFamily: "'Poppins', sans-serif" }}>
       <Header />
 
-      <main className="flex-1 w-full mt-[80px]">
-        <section className="bg-[#0d1112] py-20 px-6">
-          <div className="max-w-[900px] mx-auto text-center">
-            <p className="inline-flex px-5 py-2 rounded-full bg-[#034a49] text-white text-[12px] font-semibold uppercase tracking-wider">
-              Who is PardnaFi for
-            </p>
-            <h1 className="mt-6 text-[40px] md:text-[56px] font-bold text-white leading-tight">
-              Built for trusted communities and growth-focused teams.
-            </h1>
-            <p className="mt-6 text-[18px] text-white/80 max-w-[680px] mx-auto">
-              Whether you are running a savings circle, a cooperative, or a business
-              network, PardnaFi helps you coordinate transparent pooled finance at scale.
-            </p>
-          </div>
-        </section>
+      <main className="flex-1 w-full">
+        <InnerHeroSection
+          badge="Who is PardnaFi for"
+          title="Built for trusted communities and growth-focused teams."
+          description="Whether you are running a savings circle, a cooperative, or a business network, PardnaFi helps you coordinate transparent pooled finance at scale."
+        />
 
         <section className="max-w-[1140px] mx-auto px-6 py-16 lg:py-24">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -10,6 +10,7 @@ import { HelpSupport } from "./pages/HelpSupport";
 import { ContactUs } from "./pages/ContactUs";
 import { WhoIsPardnaFiFor } from "./pages/WhoIsPardnaFiFor";
 import { LearningHub } from "./pages/LearningHub";
+import { AboutUs } from "./pages/AboutUs";
 import { CookieNotice } from "./pages/CookieNotice";
 import { CopyrightPolicy } from "./pages/CopyrightPolicy";
 import { DataPolicy } from "./pages/DataPolicy";
@@ -37,6 +38,7 @@ export const router = createBrowserRouter([
       { path: "contact", Component: ContactUs },
       { path: "who-is-pardnafi-for", Component: WhoIsPardnaFiFor },
       { path: "learning-hub", Component: LearningHub },
+      { path: "about", Component: AboutUs },
       { path: "dashboard", Component: Dashboard },
       { path: "dashboard/savings-groups", Component: DashboardSavingsGroups },
       { path: "dashboard/transactions", Component: DashboardTransactions },
